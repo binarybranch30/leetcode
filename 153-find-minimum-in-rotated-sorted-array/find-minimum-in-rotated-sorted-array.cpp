@@ -7,7 +7,7 @@ public:
             return nums[low];
 
         while(low <= high) {
-            int mid = (low + high) / 2;
+            int mid = low + (high - low) / 2;
 
             if(mid == 0)
                 return min(nums[0] , nums[1]);
