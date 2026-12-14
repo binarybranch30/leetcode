@@ -10,10 +10,10 @@ public:
             if(x == k){                  
                 m--;
                 x = 0;                 
-                if(m == 0)               
-                    return true;
             }
         }
+        if(m <= 0)               
+            return true;
         return false;
     }
     int minDays(vector<int>& bloomDay, int m, int k) {
