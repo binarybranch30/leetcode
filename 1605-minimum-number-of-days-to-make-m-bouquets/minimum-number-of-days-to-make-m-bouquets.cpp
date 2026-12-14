@@ -19,7 +19,7 @@ public:
     int minDays(vector<int>& bloomDay, int m, int k) {
         if((long long)m * k > bloomDay.size())   
             return -1;
-        int low = *min_element(bloomDay.begin(), bloomDay.end());
+        int low = 1;
         int high = *max_element(bloomDay.begin(), bloomDay.end());
         int ans = -1;
         while(low <= high){
