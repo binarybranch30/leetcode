@@ -1,29 +1,25 @@
 class Solution {
 public:
     int myAtoi(string s) {
-        long long ans = 0;
-        bool isNeg = false;
-        bool started = false;
-        for(char c : s){
-            if(!isdigit(c)){
-                if(c == ' ' && !started)
-                    continue;
-                if((c == '-' || c == '+') && !started){
-                    isNeg = (c == '-');
-                    started = true;
-                    continue;
-                }
-                break;
-            }
-            ans = ans*10 + c-48;
-            started = true;
-            if(isNeg && -ans <= INT_MIN)
-                return INT_MIN;
-            if(!isNeg && ans >= INT_MAX)
-                return INT_MAX;
+        int i = 0, n = s.size();
+        int sign = 1, ans = 0;
+
+        while(i < n && s[i] == ' ')
+            i++;
+
+        if(i < n && (s[i] == '+' || s[i] == '-')){
+            if(s[i] == '-')
+                sign = -1;
+            i++;
         }
-        if(isNeg)
-            return ans*-1;
-        return ans;
+
+        while(i < n && isdigit(s[i])){
+            int d = s[i] - '0';
+            if(ans > (INT_MAX - d)/10)
+                return sign == 1 ? INT_MAX : INT_MIN;
+            ans = ans*10 + d;
+            i++;
+        }
+        return ans*sign;
     }
 };
